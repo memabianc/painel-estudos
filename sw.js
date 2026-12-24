@@ -1,4 +1,4 @@
-const V = 'painel-12437a040e';
+const V = 'painel-1777cf621e';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(CORE))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('painel-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
