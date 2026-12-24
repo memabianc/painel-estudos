@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Painel de estudos</title>
-<meta name="theme-color" content="#fdfbd4">
-<script>try{document.documentElement.dataset.tema=localStorage.getItem("painel.tema")||"lavanda"}catch(e){}</script>
+<meta name="theme-color" content="#f6f6fb">
+<script>try{var t=localStorage.getItem("painel.tema")||"lavanda";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content={studygram:"#fbf8f4",lavanda:"#f6f6fb",noturno:"#1c1d29"}[t]||"#f6f6fb"}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
