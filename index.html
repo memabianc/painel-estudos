@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-tema="studygram">
+<html lang="pt-BR" data-tema="lavanda">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Painel de estudos</title>
 <meta name="theme-color" content="#fdfbd4">
-<script>try{document.documentElement.dataset.tema=localStorage.getItem("painel.tema")||"studygram"}catch(e){}</script>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("painel.tema")||"lavanda"}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -867,7 +867,7 @@ const aberta=()=>(document.querySelector("section.tab.on")||{}).id;
 
 /* ---------- temas ---------- */
 const TEMAS=[["studygram","Studygram","Creme claro, sálvia e pêssego",["#fbf8f4","#f3e7dd","#e6eedf","#eab49b"]],["lavanda","Lavanda","Branco, lilás e azul céu",["#f6f6fb","#ebe8ff","#ddf1fa","#b4b9ff"]],["noturno","Noturno","Escuro com tons pastel",["#1c1d29","#2f2b48","#203547","#f6c1a6"]]];
-function temaAtual(){const t=S.cfg.tema||localStorage.getItem("painel.tema")||"studygram";return TEMAS.some(x=>x[0]===t)?t:"studygram"}
+function temaAtual(){const t=S.cfg.tema||localStorage.getItem("painel.tema")||"lavanda";return TEMAS.some(x=>x[0]===t)?t:"lavanda"}
 function aplicaTema(){const t=temaAtual();document.documentElement.dataset.tema=t;try{localStorage.setItem("painel.tema",t)}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=TEMAS.find(x=>x[0]===t)[3][0]}
 function renderTemas(){const t=temaAtual();$("temas").innerHTML=TEMAS.map(([k,l,d,c])=>`<button data-tema-b="${k}" aria-pressed="${k===t}"><span class="sw">${c.map(x=>`<i style="background:${x};border:1px solid #0002"></i>`).join("")}</span><b>${l}</b><span class="mut small">${d}</span></button>`).join("")}
 $("temas").onclick=e=>{const b=e.target.closest("[data-tema-b]");if(!b)return;localStorage.setItem("painel.tema",b.dataset.temaB);setCfg("tema",b.dataset.temaB);aplicaTema();renderTemas()};
